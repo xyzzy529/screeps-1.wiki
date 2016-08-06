@@ -22,7 +22,7 @@ If we now look at [roleBase.run()](https://github.com/Sriep/screeps/blob/master/
         tasks.doTasks(creep);
     },
 ```
-We see that the [tasks.doTasks](https://github.com/Sriep/screeps/blob/master/task/tasks.js) method is called on each creep. This has a while loop which calls the doTask method of the task at the top of the creep's taskList array as follows.
+We see that after setting a default task if none is avalable, the [tasks.doTasks](https://github.com/Sriep/screeps/blob/master/task/tasks.js) method is called on each creep. This has a while loop which calls the doTask method of the task at the top of the creep's taskList array as follows.
 ```javascript
    var moduleName = "task." + task.taskType;
    var taskModule = require(moduleName);
@@ -34,7 +34,8 @@ Hence: **each task object consists of a constructor and a prototype.doTask metho
 Each task must have the following
 - The filename must start "task."
 - The main exported function is a constructor.
-- The constructor must have a taskType member with value equal to the part of the filename after "task.". Idealy there should be a matching TASK_ entry in [gc.js](https://github.com/Sriep/screeps/blob/master/gc.js)
+- The constructor must create a taskType member with value equal to the part of the filename after "task.". Idealy there should be a matching TASK_ entry in [gc.js](https://github.com/Sriep/screeps/blob/master/gc.js)
+- Have a loop boolean member varable.
 - There must be a prototype.doTask member
 - doTask must return one of
     //task results
@@ -43,5 +44,8 @@ Each task must have the following
     RESULT_ROLLBACK: "rollback",
     RESULT_RESET: "reset",
 
-
+## Return vales
+The main doTask method must return one of a set number of return values depending on the result of the action. Further the value of the loop member effects how the result is processed.
+* finished This indicates that the task has completed. If **loop** is true, the task is moved to the bottom of the taskList array. Otherwise the task is spliced from the array, and the taskList is reduced in length by one.
+* unfinished 
 
