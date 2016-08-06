@@ -1,6 +1,6 @@
 ## Role
 A role is a wrapper around a useful set of [tasks](https://github.com/Sriep/screeps/wiki/Task) that a creep can make use of. 
-The key function for understanding roles is the roleBase.switchRoles method.
+The key function for understanding roles is the [roleBase.switchRoles](https://github.com/Sriep/screeps/blob/master/role/role.base.js) method.
 
 ```javascript
     switchRoles: function (creep, role, para1, para2, para3, para4, para5,
