@@ -1,5 +1,5 @@
 ## Policy
-Policies are code snippets that are run each tick. The code that handels the economy of each room is a policy. This where user code can be put.
+Policies are code snippets that are run each tick. The code that handels the economy of each room is a policy. This where user code can be put. You can create them using the [policy.framework object](https://github.com/Sriep/screeps/blob/master/policy/policy.frameworks.js).
 
 ## How plicies are called
 In the [main](https://github.com/Sriep/screeps/blob/master/main.js) method we call
@@ -37,3 +37,4 @@ Details of all policies are storted in Memory.polices. We can see that each poli
 - **enactPolicy(policy)** This is where custom code to be enacted each tick is put.
 - The policy filename needs to start "policy."
 - A plolicy must create a taskType member with a value equal to the part of the filename after "policy.". Ideally there should be a matching POLICY_ entry in [gc.js](https://github.com/Sriep/screeps/blob/master/gc.js)
+- A method should be added to "policy.framework" to allow the policy to be started.
