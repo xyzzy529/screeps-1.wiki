@@ -15,7 +15,9 @@ Now if we inspect [raceBase.moveCreeps()](https://github.com/Sriep/screeps/blob/
         }
     }
 ```
-So we pass eadch creep to the [tasks.doTasks](https://github.com/Sriep/screeps/blob/master/task/tasks.js) method. This has a while loop which calls the doTask method of the task at the top of the creep's taskList array. 
+So we pass eadch creep to the [tasks.doTasks](https://github.com/Sriep/screeps/blob/master/task/tasks.js) method. This has a while loop which calls the doTask method of the task at the top of the creep's taskList array. So therefore:
+
+** each task object consists of a constructor and a prototype.doTask method **
 
 
 
