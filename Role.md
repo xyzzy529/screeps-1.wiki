@@ -1,5 +1,5 @@
 ## Role
-A role is a wrapper around a usful set of [tasks](https://github.com/Sriep/screeps/wiki/Task) that a creep can make use of. getModuleFromRole will construct the filename containg the role object from the role parameter containg the name of the role.
+A role is a wrapper around a useful set of [tasks](https://github.com/Sriep/screeps/wiki/Task) that a creep can make use of. getModuleFromRole will construct the filename containing the role object from the role parameter containing the name of the role.
 The key function for understanding roles is the roleBase.switchRoles method.
 ```javascript
     switchRoles: function (creep, role, para1, para2, para3, para4, para5,
@@ -22,9 +22,9 @@ The key function for understanding roles is the roleBase.switchRoles method.
     },
 ```
 
-## Role requirments.
+## Role requirements.
 - The filename must start "role."
-- Ideally the filename less the "role." part should be entered as a ROLE_ in [gc.js](https://github.com/Sriep/screeps/blob/master/gc.js)
+- Ideally, the filename less the "role." part should be entered as an ROLE_ in [gc.js](https://github.com/Sriep/screeps/blob/master/gc.js)
 - Must have a getTaskList member which returns an array of tasks.
-- If getTaskList has any parameters, then the first one must be the creep being asigned the role. 
-- Probably advisable to keep to eleven or less parameters.
+- If getTaskList has any parameters, then the first one must be the creep being assigned the role. 
+- Probably advisable to keep to eleven or fewer parameters.
