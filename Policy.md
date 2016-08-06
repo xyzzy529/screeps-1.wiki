@@ -1,7 +1,7 @@
 ## Policy
-Policies are code snippets that are run each tick. The code that handels the economy of each room is a policy. This where user code can be put. You can create them using the [policy.framework object](https://github.com/Sriep/screeps/blob/master/policy/policy.frameworks.js).
+Policies are code snippets that are run each tick. The code that handles the economy of each room is a policy. This where user code can be put. You can create them using the [policy.framework object](https://github.com/Sriep/screeps/blob/master/policy/policy.frameworks.js).
 
-## How plicies are called
+## How policies are called
 In the [main](https://github.com/Sriep/screeps/blob/master/main.js) method we call
 ```javascript
         policy.enactPolicies();
@@ -32,9 +32,9 @@ Details of all policies are storted in Memory.polices. We can see that each poli
 
 ## Requirments for Policies.
 - **initialisePolicy(policy)** This performs any tasks that a policy needs to do once only at startup. It is called from the activatePolicy method.
-- **draftNewPolicyId(policy)** This is called to see if the policy whishes to end. If it returns null, it is delted. If it returns details of a new policy, then the old policy is delted and replaced by the new one. This is really useful for developing finte state machines.
-- **switchPolicy(oldPolicy, newPolicy)** Called from a new polocy that has just been created after from the draftNewPolicyId method. It is where you put any initialise details that are dependant on the prevous policy. Atain useful for developing finite state machines.
-- **enactPolicy(policy)** This is where custom code to be enacted each tick is put.
-- The policy filename needs to start with "policy."
-- A plolicy must create a taskType member with a value equal to the part of the filename after "policy.". Ideally there should be a matching POLICY_ entry in [gc.js](https://github.com/Sriep/screeps/blob/master/gc.js)
+- **draftNewPolicyId(policy)** This is called to see if the policy wishes to end. If it returns null, it is deleted. If it returns details of a new policy, then the old policy is deleted and replaced by the new one. This is really useful for developing finite state machines.
+- **switchPolicy(oldPolicy, newPolicy)** Called from a new policy that has just been created after from the draftNewPolicyId method. It is where you put any initialise details that are dependent on the previous policy. Again useful for developing finite state machines.
+- **enactPolicy(policy)** This is where the custom code to be enacted each tick is put.
+- The policy-filename needs to start with "policy."
+- A policy must create a taskType member with a value equal to the part of the filename after "policy.". Ideally, there should be a matching POLICY_ entry in [gc.js](https://github.com/Sriep/screeps/blob/master/gc.js)
 - A method should be added to "policy.framework" to allow the policy to be started.
