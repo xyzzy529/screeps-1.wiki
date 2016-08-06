@@ -13,18 +13,19 @@ If we look at [policy.enactPolicies()](https://github.com/Sriep/screeps/blob/mas
         this.checkRoomPolicies();
         for (var i in Memory.policies) {
             var oldPolicyModule = this.getModuleFromPolicy(Memory.policies[i]);
-            var newPolicyDetails = oldPolicyModule.draftNewPolicyId(Memory.policies[i]);
+            var newPolicyDetails = **oldPolicyModule.draftNewPolicyId**(Memory.policies[i]);
             if (newPolicyDetails === null) {
                 delete Memory.policies[i];
             } else if ( newPolicyDetails.id != Memory.policies[i].id) {
                 var newPolicyModule = this.getModuleFromPolicy(newPolicyDetails);
                 this.activatePolicy(newPolicyDetails);
-                newPolicyModule.switchPolicy(Memory.policies[i], newPolicyDetails);
+                **newPolicyModule.switchPolicy**(Memory.policies[i], newPolicyDetails);
                 delete Memory.policies[i];
-                newPolicyModule.enactPolicy(newPolicyDetails);
+                **newPolicyModule.enactPolicy**(newPolicyDetails);
             } else {
-                oldPolicyModule.enactPolicy(Memory.policies[i]);
+                **oldPolicyModule.enactPolicy**(Memory.policies[i]);
             } 
         } 
     },
 ```
+Details of all policies are storted in Memory.polices. 
