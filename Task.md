@@ -15,9 +15,20 @@ Now if we inspect [raceBase.moveCreeps()](https://github.com/Sriep/screeps/blob/
         }
     }
 ```
-So we pass eadch creep to the [tasks.doTasks](https://github.com/Sriep/screeps/blob/master/task/tasks.js) method. This has a while loop which calls the doTask method of the task at the top of the creep's taskList array. So therefore:
+So we pass eadch creep to the [tasks.doTasks](https://github.com/Sriep/screeps/blob/master/task/tasks.js) method. This has a while loop which calls the doTask method of the task at the top of the creep's taskList array as follows.
+```javascript
+   var moduleName = "task." + task.taskType;
+   var taskModule = require(moduleName);
+   result = taskModule.prototype.doTask(creep, task, doneActions);
+```
+Hence: **each task object consists of a constructor and a prototype.doTask method**
 
-**each task object consists of a constructor and a prototype.doTask method**
+## What a task must do
+Each task must have the following
+- The filename must start "task."
+- The main exported function is a constructor.
+- The constructor must have a taskType member with value equal to the part of the filename after "task.". Idealy there should be a matching TASK_ entry in [gc.js](https://github.com/Sriep/screeps/blob/master/gc.js)
+- There must be a prototype.doTask member
 
 
 
