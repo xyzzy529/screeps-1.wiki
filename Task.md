@@ -46,6 +46,8 @@ Each task must have the following
 
 ## Return vales
 The main doTask method must return one of a set number of return values depending on the result of the action. Further the value of the loop member effects how the result is processed.
-* finished This indicates that the task has completed. If **loop** is true, the task is moved to the bottom of the taskList array. Otherwise the task is spliced from the array, and the taskList is reduced in length by one.
-* unfinished 
+- **finished** This indicates that the task has completed. If **loop** is true, the task is moved to the bottom of the taskList array. Otherwise the task is spliced from the array, and the taskList is reduced in length by one. The task.doTasks method now trys to do the next task in the taskList.
+- **unfinished** The task has not been completed. The creep taskList remains unchanged and the task.doTasks method exits for this creep.
+- **rollback** Used to repeat repatitive actions pairs. Like repeating build, move, build, move loops. The **last** item in the taskList is poped then unshifed into the head of the list, pushing the last action into second position. The doTasks method now attempts to peform the doTask method of the new head task. 
+- **reset** Indicates that the task has self modified the creeps taskList and any cached vales of the taskList are invalid. In practise it just terminates the creeps tasks for this tick, and the creep has a new tasklist for next tick.
 
