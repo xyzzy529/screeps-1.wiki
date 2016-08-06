@@ -8,14 +8,21 @@ In the [main](https://github.com/Sriep/screeps/blob/master/main.js).function we 
 ```
 Now if we inspect [raceBase.moveCreeps()](https://github.com/Sriep/screeps/blob/master/race/race.base.js)
 ```javascript
-    newMove: function () {
-        for (var creepNaame in Game.creeps) {
-            var creep = Game.creeps[creepNaame];
-            tasks.doTasks(creep);
-        }
-    }
+        for (var creepName in Game.creeps) {
+            roleBase.run(Game.creeps[creepName]);
+        } 
 ```
-So we pass eadch creep to the [tasks.doTasks](https://github.com/Sriep/screeps/blob/master/task/tasks.js) method. This has a while loop which calls the doTask method of the task at the top of the creep's taskList array as follows.
+If we now look at [roleBase.run()](https://github.com/Sriep/screeps/blob/master/race/race.base.js)
+```javascript
+    run: function(creep) {
+        if (!creep.memory.tasks || !creep.memory.tasks.tasklist) {
+            roleBase.switchRoles(creep, gc.ROLE_FLEXI_STORAGE_PORTER);
+        }
+        var tasks = require("tasks");
+        tasks.doTasks(creep);
+    },
+```
+We see that the [tasks.doTasks](https://github.com/Sriep/screeps/blob/master/task/tasks.js) method is called on each creep. This has a while loop which calls the doTask method of the task at the top of the creep's taskList array as follows.
 ```javascript
    var moduleName = "task." + task.taskType;
    var taskModule = require(moduleName);
@@ -29,6 +36,12 @@ Each task must have the following
 - The main exported function is a constructor.
 - The constructor must have a taskType member with value equal to the part of the filename after "task.". Idealy there should be a matching TASK_ entry in [gc.js](https://github.com/Sriep/screeps/blob/master/gc.js)
 - There must be a prototype.doTask member
+- doTask must return one of
+    //task results
+    RESULT_FINISHED: "finished",
+    RESULT_UNFINISHED: "unfinished",
+    RESULT_ROLLBACK: "rollback",
+    RESULT_RESET: "reset",
 
 
 
