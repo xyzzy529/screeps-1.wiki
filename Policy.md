@@ -33,5 +33,5 @@ Details of all policies are storted in Memory.polices. We can see that each poli
 ## Methods Policies need to have.
 - **initialisePolicy(policy)** This performs any tasks that a policy needs to do once only at startup. It is called from the activatePolicy method.
 - **draftNewPolicyId(policy)** This is called to see if the policy whishes to end. If it returns null, it is delted. If it returns details of a new policy, then the old policy is delted and replaced by the new one. This is really useful for developing finte state machines.
-- **switchPolicy** Called from a new polocy that has just been created after from the draftNewPolicyId method. It is where you put any initialise details that are dependant on the prevous policy. Atain useful for developing finite state machines.
-- **enactPolicy** This is where custom code to be enacted each tick is put.
+- **switchPolicy(oldPolicy, newPolicy)** Called from a new polocy that has just been created after from the draftNewPolicyId method. It is where you put any initialise details that are dependant on the prevous policy. Atain useful for developing finite state machines.
+- **enactPolicy(policy)** This is where custom code to be enacted each tick is put.
