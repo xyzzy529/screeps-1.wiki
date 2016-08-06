@@ -7,6 +7,7 @@ Clone repository to your machine then use  [Grunt](http://support.screeps.com/hc
 to upload to your screeps game.
 
 ## Features
+Cusotom code can be put into policies. All creep actions are performed independantly in the raceBase.moveCreeps(), control creeps by setting roles and taskLists.
 Currently, consists of several 'class libraries'
 
 ## Tasks
