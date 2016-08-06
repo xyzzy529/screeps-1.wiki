@@ -1,2 +1,23 @@
 ## Role
-A role is a wrapper around a usful set of [tasks]() that a creep 
+A role is a wrapper around a usful set of [tasks](https://github.com/Sriep/screeps/wiki/Task) that a creep can make use of.
+The key function for understanding roles is the roleBase.switchRoles method.
+```javascript
+    switchRoles: function (creep, role, para1, para2, para3, para4, para5,
+                                         para6, para7, para8, para9, para10) {
+        if (undefined === creep) {
+            return false;
+        }
+        if (undefined === creep.memory.tasks)
+            creep.memory.tasks = {};
+        tasks.setTargetId(creep,undefined);
+        creep.memory.tasks.state = undefined;
+        module = this.getModuleFromRole(role);
+        if (undefined === module) {
+            return false;
+        }
+        creep.memory.tasks.tasklist = module.getTaskList(creep, para1, para2, para3, para4, para5,
+                                                                para6, para7, para8, para9, para10 );
+        creep.memory.role = role;
+        return true;
+    },
+```
