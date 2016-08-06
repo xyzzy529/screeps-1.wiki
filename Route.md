@@ -14,10 +14,10 @@ Routes are added to the build queue uisng the roueBase.attachRoute(roomName, rou
 - The filename should start "route." 
 - The main exported function is a constructor.
 - The constructor must create a type member with a value equal to the part of the filename after "route.". Ideally there should be a matching ROUTE_ entry in [gc.js](https://github.com/Sriep/screeps/blob/master/gc.js)
-- There should be prototype.spawn(build, spawn) function which takes the build details and a spawn and attepts to spawn a creep and returning the result of a call to spawn.createCreep. Here is an example
+- There should be prototype.spawn(build, spawn) function which takes the build details and a spawn and attepts to spawn a creep and returning the result of a call to spawn.createCreep. Here is an example, the stats object is a wrapper added by a statistics object that recoders all creep builds.
 ```javascript
 RouteScout.prototype.spawn = function (build, spawn) {
-    var name = spawn.createCreep(spawn, build.body, undefined, undefined);
+    var name = stats.createCreep(spawn, build.body, undefined, undefined);
     if (_.isString(name)) {
         roleBase.switchRoles(Game.creeps[name],
             gc.ROLE_SCOUT,
