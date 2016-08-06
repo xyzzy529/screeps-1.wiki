@@ -6,7 +6,7 @@ In the [main](https://github.com/Sriep/screeps/blob/master/main.js).function we 
 ```javascript
         raceBase.moveCreeps();
 ```
-Now if we inspect [raceBase.moveCreeps()](https://github.com/Sriep/screeps/blob/master/race/race.base.js)
+Now if we inspect [raceBase.moveCreeps()](https://github.com/Sriep/screeps/blob/master/race/race.base.js)  we see that each creep is passed to the roleBase.run method.
 ```javascript
         for (var creepName in Game.creeps) {
             roleBase.run(Game.creeps[creepName]);
