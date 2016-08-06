@@ -21,3 +21,9 @@ The key function for understanding roles is the roleBase.switchRoles method.
         return true;
     },
 ```
+
+## Role requirments.
+- The filename must start "role."
+- Ideally the filename less the "role." part should be entered as a ROLE_ in [gc.js](https://github.com/Sriep/screeps/blob/master/gc.js)
+- Must have a getTaskList member which returns an array of tasks.
+- If getTaskList has any parameters, then the first one must be the creep being asigned the role. Probably advisable to keep to eleven or less parameters.
