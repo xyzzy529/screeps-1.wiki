@@ -1,14 +1,16 @@
 # Screeps AI #
 This is my screeps library. Designed as a platform for developing screeps AI software. Still in development.
 It has been tested with my ongoing game and the simulation room training mode. But otherwise, stability cannot be guaranteed.
+I had not written any javascript when I started, so the coding style has evolved as I came more familiar with the language.
 
 ## Usage
 Clone repository to your machine then use  [Grunt](http://support.screeps.com/hc/en-us/articles/203022512-Committing-local-scripts-using-Grunt)
 to upload to your screeps game.
 
 ## Features
-Cusotom code can be put into policies. All creep actions are performed independantly in the raceBase.moveCreeps(), control creeps by setting roles and taskLists.
-Currently, consists of several 'class libraries'
+Custom code can be put into policies. All creep actions are performed independently in the raceBase.moveCreeps(), control creeps by setting roles and taskLists.
+Currently, consists of several 'class libraries' 
+These class libraries are a collection of files which start with the same prefix and are put in a file labelled with that prefix. To allow some form of virtual function calling, I have set up constants in gc.js which can be used to load 'defined modules'. Disciplined function naming allows the calling of 'virtual' functions from the base module.
 
 ## Tasks
 - These are in their simplest form a wrapper around [creep methods](http://support.screeps.com/hc/en-us/articles/203013212-Creep) but can get much more complex.
@@ -64,4 +66,3 @@ Creeps are not meant to be moved directly either in Policies or elsewhere.
 - Instead, they should be given roles or task lists and sent on their way.
 - The raceBase.moveCreeps method then does all the work.
 - Of course in an emergency feel free to take control of and micromanage individual creeps.
-
