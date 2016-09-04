@@ -11,6 +11,7 @@ to upload to your screeps game.
 Custom code can be put into policies. All creep actions are performed independently in the raceBase.moveCreeps(), control creeps by setting roles and taskLists.
 Currently, consists of several 'class libraries' 
 These class libraries are a collection of files which start with the same prefix and are put in a file labelled with that prefix. To allow some form of virtual function calling, I have set up constants in gc.js which can be used to determine which module to load dynamically. Disciplined function naming allows the calling of 'virtual' functions.
+The code is fairly modular, so you could just part of the code base. For instance use the creep movement mechanics and skip the room control policies.
 
 ## Tasks
 - These are in their simplest form a wrapper around [creep methods](http://support.screeps.com/hc/en-us/articles/203013212-Creep) but can get much more complex.
