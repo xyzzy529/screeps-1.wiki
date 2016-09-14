@@ -2,6 +2,7 @@
 This is my screeps library. Designed as a platform for developing screeps AI software. Still in development.
 It has been tested with my ongoing game and the simulation room training mode. But otherwise, stability cannot be guaranteed.
 I had not written any javascript when I started, so the coding style has evolved as I came more familiar with the language.
+Also check out my [webpage](screepsstrategies.co.uk)
 
 ## Usage
 Clone repository to your machine then use  [Grunt](http://support.screeps.com/hc/en-us/articles/203022512-Committing-local-scripts-using-Grunt)
